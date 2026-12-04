@@ -687,3 +687,61 @@ ReactDOM.createRoot(document.getElementById('root')).render(<App/>);
 </script>
 </body>
 </html>
+<script>
+(function () {
+  function mountCreatorBadge() {
+    if (document.getElementById('mz-creator-badge')) return;
+
+    const badge = document.createElement('div');
+    badge.id = 'mz-creator-badge';
+    badge.innerHTML = `
+      <div style="
+        max-width: 520px;
+        margin: 14px auto 84px auto;
+        padding: 13px 18px;
+        border-radius: 16px;
+        background: linear-gradient(135deg, rgba(139, 92, 246, 0.14), rgba(59, 130, 246, 0.08));
+        border: 1px solid rgba(167, 139, 250, 0.34);
+        color: #e5e7eb;
+        font-family: inherit;
+        text-align: center;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+        backdrop-filter: blur(8px);
+      ">
+        <div style="font-size: 13.5px; font-weight: 600; color: #f3f4f6; margin-bottom: 5px;">
+          حمّل فقط المحتوى الذي تملكه
+        </div>
+        <div style="
+          font-size: 13px;
+          font-weight: 800;
+          letter-spacing: 1.6px;
+          text-transform: uppercase;
+          background: linear-gradient(90deg, #e9d5ff, #c4b5fd, #93c5fd);
+          -webkit-background-clip: text;
+          -webkit-text-fill-color: transparent;
+        ">
+          MOATAZ ZAIN
+        </div>
+      </div>
+    `;
+
+    const bottomNav = Array.from(document.querySelectorAll('nav, footer, [role="navigation"]')).find(el => {
+      const r = el.getBoundingClientRect();
+      return r.height > 0 && r.bottom > window.innerHeight - 120;
+    });
+
+    if (bottomNav && bottomNav.parentNode) {
+      bottomNav.parentNode.insertBefore(badge, bottomNav);
+    } else {
+      document.body.appendChild(badge);
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', () => setTimeout(mountCreatorBadge, 400));
+  } else {
+    setTimeout(mountCreatorBadge, 400);
+  }
+  setTimeout(mountCreatorBadge, 1500);
+})();
+</script>
