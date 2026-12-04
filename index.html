@@ -56,7 +56,7 @@ input:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid #fff;
 const {useState,useEffect,useRef,useMemo} = React;
 
 // عند فتح الملف مباشرة من الجهاز يتصل بالخادم المحلي، وعند فتحه من الخادم يستخدم نفس العنوان
-const DEFAULT_API = 'https://0e4a57afbba5d6.app.lhr.life';
+const DEFAULT_API = 'https://d330f9a2d5d652.app.lhr.life';
 let API = DEFAULT_API;
 try{ const sv = localStorage.getItem('snapclean-api'); if(sv!==null) API = sv; }catch(e){}
 const NTFY_TOPIC = 'snapclean-e720fce6ffa1'; // موضوع إشعارات ntfy الخاص بك (يصلك على جوالك عبر تطبيق ntfy)
